@@ -29,7 +29,7 @@ export const profile = {
    * how classmates find something to say hello about.
    */
   funFacts: [
-    "I have a cat, which means I'm technically living in someone else's house.",
+    "I have a cat, which means I'm technically living in someone else's house!",
     "I love adventures and building things, whether it's LEGO sets, miniature houses, furniture, or something completely new.",
   ],
 
