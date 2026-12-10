@@ -29,17 +29,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
   return (
     <html lang="en" className={fontVariables} style={themeVars}>
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col overflow-x-hidden">
         <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex max-w-3xl items-baseline justify-between px-6 py-5">
-            <Link href="/" className="font-heading text-lg font-bold tracking-tight">
+          <div className="mx-auto flex w-full max-w-5xl items-baseline justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5">
+            <Link href="/" className="font-heading text-base font-bold tracking-tight sm:text-lg">
               {profile.displayName}
             </Link>
-            <nav className="flex gap-5 text-sm font-medium text-muted">
-              <Link href="/" className="transition hover:text-accent">
+            <nav className="flex flex-wrap justify-end gap-4 text-sm font-medium text-muted sm:gap-5">
+              <Link href="/" className="min-h-10 inline-flex items-center transition hover:text-accent">
                 Home
               </Link>
-              <Link href="/about" className="transition hover:text-accent">
+              <Link href="/about" className="min-h-10 inline-flex items-center transition hover:text-accent">
                 About
               </Link>
             </nav>
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </header>
         <div className="flex-1">{children}</div>
         <footer className="border-t border-line">
-          <div className="mx-auto max-w-3xl px-6 py-6 text-sm text-muted">
+          <div className="mx-auto w-full max-w-5xl px-4 py-5 text-sm text-muted sm:px-6 sm:py-6">
             <p>
               {profile.displayName} · a portfolio of decision services ·{" "}
               <span className="text-accent">Good Decisions at Any Scale</span>

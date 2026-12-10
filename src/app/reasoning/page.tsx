@@ -41,7 +41,7 @@ export default async function ReasoningPage() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-14">
+    <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
         Lane 2 · live decision service
       </p>

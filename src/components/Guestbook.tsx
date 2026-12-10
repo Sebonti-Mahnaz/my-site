@@ -67,19 +67,19 @@ export function Guestbook() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="rounded-lg border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-accent sm:w-48"
+            className="min-h-11 rounded-lg border border-line bg-paper px-3 py-2.5 text-sm outline-none focus:border-accent sm:w-48"
           />
           <input
             required
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Say hello…"
-            className="flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-accent"
+            className="min-h-11 flex-1 rounded-lg border border-line bg-paper px-3 py-2.5 text-sm outline-none focus:border-accent"
           />
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-accent-ink transition hover:opacity-90 disabled:opacity-50"
+            className="min-h-11 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition hover:opacity-90 disabled:opacity-50"
           >
             {busy ? "Signing…" : "Sign"}
           </button>

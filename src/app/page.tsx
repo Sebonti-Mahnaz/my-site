@@ -37,13 +37,13 @@ const SERVICES = [
 
 export default function HomePage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-14">
+    <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
         {profile.tagline}
       </p>
-      <h1 className="mt-3 text-5xl font-bold">{profile.displayName}</h1>
-      <p className="mt-5 max-w-prose text-lg text-muted">{profile.bio}</p>
+      <h1 className="mt-3 text-4xl font-bold sm:text-5xl">{profile.displayName}</h1>
+      <p className="mt-5 text-base text-muted sm:text-lg">{profile.bio}</p>
 
       {/* ── Portfolio of decision services ───────────────────────────── */}
       <section className="mt-14">

@@ -9,16 +9,16 @@ export const metadata = { title: `About — ${profile.displayName}` };
  */
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-14">
-      <div className="flex flex-col gap-10 sm:flex-row">
+    <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      <div className="flex flex-col gap-8 sm:flex-row sm:gap-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={profile.photoPath}
           alt={profile.displayName}
-          className="h-56 w-56 shrink-0 rounded-2xl border border-line object-cover"
+          className="h-48 w-48 shrink-0 rounded-2xl border border-line object-cover sm:h-56 sm:w-56"
         />
         <div>
-          <h1 className="text-4xl font-bold">{profile.displayName}</h1>
+          <h1 className="text-3xl font-bold sm:text-4xl">{profile.displayName}</h1>
           <p className="mt-2 text-lg text-muted">
             From <span className="font-semibold text-ink">{profile.hometown}</span>
           </p>

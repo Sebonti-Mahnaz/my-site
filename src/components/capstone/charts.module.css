@@ -1,0 +1,107 @@
+.card {
+  margin-top: 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(32, 48, 31, 0.05);
+  padding: 1.5rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.title {
+  font-family: var(--heading-font);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 0.35rem;
+}
+
+.note {
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.caption {
+  margin: 0.85rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.chartWrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  min-width: 280px;
+  max-width: 100%;
+  margin: 0 auto;
+  height: auto;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.1rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.swatchDark {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  background: var(--ink);
+  opacity: 0.35;
+}
+
+.swatchAccent {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+.list {
+  margin: 1.1rem 0 0;
+  padding-left: 1.5rem;
+  list-style: decimal;
+  list-style-position: outside;
+}
+
+.listItem {
+  margin-top: 0.55rem;
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.listItem::marker {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1.15rem;
+  }
+}
