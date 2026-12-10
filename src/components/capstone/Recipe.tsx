@@ -44,7 +44,8 @@ function forYou(plain: string): string {
     .replace(/with Patrick there/gi, "with you there")
     .replace(/without Patrick/gi, "without you")
     .replace(/if Patrick works at/gi, "if you work at")
-    .replace(/\bPatrick\b/g, "you");
+    .replace(/\bPatrick\b/g, "you")
+    .replace(/More days would narrow it\.?/gi, "More data would improve the estimate.");
 }
 
 function colX(col: number): number {
@@ -121,8 +122,8 @@ export function Recipe({ probe }: { probe: CapstoneProbe }) {
     <div data-capstone="dag" data-nodes={probe.dag.nodes.length} className={styles.card}>
       <p className={styles.title}>How each shop&apos;s quarter total is built</p>
       <p className={styles.note}>
-        Averages set the center for each day. Daily results then add up to the quarter total for each
-        option.
+        The estimated averages are used to simulate daily output. Daily results then add up to the
+        quarter total for each option.
       </p>
 
       <div className={styles.chartWrap}>

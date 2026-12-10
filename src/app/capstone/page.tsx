@@ -136,10 +136,12 @@ export default async function CapstonePage() {
         <h2 className={styles.sectionTitle}>What you can expect next {periodName}.</h2>
 
         <div className={styles.card}>
-          <p className={styles.figureTitle}>Likely output ranges for both options</p>
+          <p className={styles.figureTitle}>
+            {chosen.label} gives you more consistent quarterly results.
+          </p>
           <p className={styles.figureNote}>
-            Each bar shows where most simulated {periodPlural} land. The tick marks the typical
-            result. The dashed line is your {atLeast.toLocaleString("en-US")}-car target.
+            Each bar shows the likely range of quarterly output. The tick marks the typical result.
+            The dashed line is your {atLeast.toLocaleString("en-US")}-car target.
           </p>
           <RangeCompare probe={probe} answer={answer} />
         </div>
@@ -156,9 +158,9 @@ export default async function CapstonePage() {
           </p>
           {thinDays !== null && thinShopLabel ? (
             <p>
-              Only {thinDays} past day{thinDays === 1 ? "" : "s"} show you at {thinShopLabel} when
-              estimating that shop&apos;s average with you there. More of those days would make the
-              estimate clearer. If that brought {other.label}&apos;s chance of falling short down to{" "}
+              You only have {thinDays} past day{thinDays === 1 ? "" : "s"} at {thinShopLabel} with you
+              there, so that average is less certain. More of those days would make the estimate
+              clearer. If that brought {other.label}&apos;s chance of falling short down to{" "}
               {maxChanceIn100} in 100 or less, or if your target were lower, {other.label} could
               become the better choice.
             </p>
@@ -180,11 +182,6 @@ export default async function CapstonePage() {
         <h3 className={styles.subhead}>How your quarterly output was estimated.</h3>
         <Recipe probe={probe} />
       </section>
-
-      <footer className={styles.footerMark}>
-        <span>Staffing decision · Capstone report</span>
-        <span>Prepared for Patrick by Sebonti Mahnaz</span>
-      </footer>
     </main>
   );
 }
