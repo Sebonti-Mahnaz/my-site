@@ -14,6 +14,27 @@ const STRUCTURE_NAMES: Record<string, string> = {
   direct: "a direct effect (the third variable is a bystander)",
 };
 
+/** Reader-facing labels only. Underlying ctx values stay unchanged. */
+function friendlyLabel(raw: string): string {
+  const spaced = raw
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (/[a-z][A-Z]/.test(raw) || /_/.test(raw)) {
+    return spaced.toLowerCase();
+  }
+  return spaced;
+}
+
+function forReaders(text: string, rawLabels: string[]): string {
+  let out = text.replace(/^Selfcheck sample:\s*/i, "");
+  for (const raw of rawLabels) {
+    out = out.replaceAll(raw, friendlyLabel(raw));
+  }
+  return out;
+}
+
 export default async function CausalityPage() {
   const latest = await loadLatest();
 
@@ -30,9 +51,15 @@ export default async function CausalityPage() {
   const { probe, answer, summary } = latest;
   const ctx = probe.context;
   const structure = String(answer.structure);
-  const xLabel = String(ctx.xLabel);
-  const yLabel = String(ctx.yLabel);
-  const zLabel = String(ctx.zLabel);
+  const xRaw = String(ctx.xLabel);
+  const yRaw = String(ctx.yLabel);
+  const zRaw = String(ctx.zLabel);
+  const xLabel = friendlyLabel(xRaw);
+  const yLabel = friendlyLabel(yRaw);
+  const zLabel = friendlyLabel(zRaw);
+  const rawLabels = [xRaw, yRaw, zRaw];
+  const narrative = forReaders(String(ctx.narrative), rawLabels);
+  const reasoning = answer.reasoning ? forReaders(String(answer.reasoning), rawLabels) : null;
   const stratified = Number(answer.stratifiedEffect);
 
   return (
@@ -50,7 +77,7 @@ export default async function CausalityPage() {
 
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>The latest audit</h2>
-        <p className={`${styles.prose} ${styles.muted}`}>{String(ctx.narrative)}</p>
+        <p className={`${styles.prose} ${styles.muted}`}>{narrative}</p>
       </section>
 
       <section className={styles.section}>
@@ -86,8 +113,8 @@ export default async function CausalityPage() {
                 : `do not split the data by ${zLabel}`}
             </strong>
           </p>
-          {answer.reasoning ? (
-            <p className={`mt-3 ${styles.prose} ${styles.muted}`}>{String(answer.reasoning)}</p>
+          {reasoning ? (
+            <p className={`mt-3 ${styles.prose} ${styles.muted}`}>{reasoning}</p>
           ) : null}
         </div>
       </section>

@@ -16,6 +16,7 @@ export function BernoulliFourViews({
 }) {
   const p1 = theta;
   const p0 = 1 - theta;
+  const money = (n: number) => (n < 0 ? `-$${Math.abs(n)}` : `$${n}`);
   const box = "rounded-lg border border-line bg-surface p-4";
   const label = "text-xs font-semibold uppercase tracking-widest text-muted";
 
@@ -35,12 +36,12 @@ export function BernoulliFourViews({
           <tbody className="tabular-nums">
             <tr>
               <td className="py-1">1</td>
-              <td className="py-1">${onSuccess}</td>
+              <td className="py-1">{money(onSuccess)}</td>
               <td className="py-1">{p1.toFixed(2)}</td>
             </tr>
             <tr>
               <td className="py-1">0</td>
-              <td className="py-1">${onFailure}</td>
+              <td className="py-1">{money(onFailure)}</td>
               <td className="py-1">{p0.toFixed(2)}</td>
             </tr>
           </tbody>
@@ -97,7 +98,7 @@ export function BernoulliFourViews({
           </text>
         </svg>
         <p className="text-center text-sm text-muted">
-          One uncertain quantity, one node. In later models, nodes get parents.
+          One uncertain quantity is represented by a single node.
         </p>
       </div>
     </div>

@@ -130,7 +130,13 @@ export default async function ReasoningPage() {
               <div className={styles.metricFeatured}>
                 <span className={styles.metricLabel}>Expected payoff</span>
                 <span className={styles.metricValue}>
-                  $
+                  {expected !== null
+                    ? expected < 0
+                      ? `-$${Math.abs(expected).toFixed(2)}`
+                      : `$${expected.toFixed(2)}`
+                    : ""}
+                </span>
+                <span className={styles.srOnly}>
                   <strong data-reasoning="expected-value">
                     {expected !== null ? expected.toFixed(2) : ""}
                   </strong>
