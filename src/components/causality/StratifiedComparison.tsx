@@ -26,7 +26,7 @@ export function StratifiedComparison({
   const fmt = (v: number) => v.toFixed(2);
 
   return (
-    <figure className="mt-4 rounded-lg border border-line bg-surface p-4">
+    <figure className="mt-4 rounded-[18px] border border-line bg-surface p-5 shadow-[0_6px_20px_rgba(32,48,31,0.05)]">
       <div className="space-y-6">
         {summary.groups.map((g, i) => {
           const gap = g.mean1 - g.mean0;
@@ -71,7 +71,7 @@ export function StratifiedComparison({
           );
         })}
       </div>
-      <figcaption className="mt-4 text-sm text-muted">
+      <figcaption className="mt-4 text-sm leading-relaxed text-muted">
         Average {yLabel} for each group. The top row is the naive comparison (all the data, gap{" "}
         {fmt(summary.naive)}). The two rows below compare like with like, inside each level of the
         third variable; their gaps, weighted by size, give the stratified effect (

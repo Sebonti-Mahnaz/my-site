@@ -97,7 +97,7 @@ export function BernoulliFourViews({
           </text>
         </svg>
         <p className="text-center text-sm text-muted">
-          One uncertain quantity, one node. In Lane 3, nodes get parents.
+          One uncertain quantity, one node. In later models, nodes get parents.
         </p>
       </div>
     </div>

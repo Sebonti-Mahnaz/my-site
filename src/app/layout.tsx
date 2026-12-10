@@ -48,10 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div className="flex-1">{children}</div>
         <footer className="border-t border-line">
           <div className="mx-auto w-full max-w-5xl px-4 py-5 text-sm text-muted sm:px-6 sm:py-6">
-            <p>
-              {profile.displayName} · a portfolio of decision services ·{" "}
-              <span className="text-accent">Good Decisions at Any Scale</span>
-            </p>
+            <p>{profile.displayName} · a portfolio of decision services</p>
           </div>
         </footer>
       </body>
