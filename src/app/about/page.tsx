@@ -86,8 +86,8 @@ export default function AboutPage() {
       <section className={styles.section}>
         <div className={styles.card}>
           <h2 className={styles.sectionTitle}>A decision I&apos;m proud of</h2>
-          <p className="mt-3 max-w-prose text-[0.98rem] leading-[1.65] italic text-muted">
-            &ldquo;{profile.decisionImProudOf}&rdquo;
+          <p className="mt-3 w-full text-left text-[0.98rem] leading-[1.65] text-muted">
+            {profile.decisionImProudOf}
           </p>
         </div>
       </section>
